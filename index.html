@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кинотеатр «Меридиан»</title><link rel="stylesheet" href="style.css"></head><body>
+<main>
+<header><a class="logo" href="#home">меридиан<b>афиша</b></a><input id="search" type="search" placeholder="Поиск фильма" aria-label="Поиск фильма"><nav class="row" aria-label="Главное меню"><a href="#home">Главная</a><a href="#films-page">Афиша и билеты</a><a href="#cart">Корзина (<span id="count">0</span>)</a><a href="#pay">Оплата</a><a href="#account">Личный кабинет</a></nav></header>
+
+<div data-page="home"><section class="hero"><div><small>Сейчас на экранах</small><h1 id="heroTitle"></h1><p id="heroInfo"></p><a class="cta" id="heroBuy" href="#films-page">Купить билет</a><div class="row" id="dots"></div></div><div id="heroArt"></div></section>
+<h2>Сегодня в кино</h2><div class="strip" id="popular"></div>
+<h2>Наши залы</h2><div class="rooms"><article><h3>Большой зал</h3><p>70 мест, большой экран. От 350 ₽.</p></article><article><h3>Комфорт</h3><p>40 мест, просторные ряды. От 500 ₽.</p></article><article><h3>VIP-лаунж</h3><p>18 мест для спокойного вечера. 900 ₽.</p></article></div>
+<p class="mute">Фильмы из списка премьер 19 и 26 ноября 2026 года.</p></div>
+<div data-page="films-page">
+<h2>Сейчас в кино</h2><div class="row" id="genres"></div><div class="films" id="films"></div><p id="empty" hidden>Ничего не найдено.</p>
+</div>
+<div data-page="booking"><p><a href="#films-page">← Назад к афише</a></p><div id="filmHead"></div>
+<div class="layout">
+<section>
+<h2>Дата и время</h2><div class="row" id="days"></div><div class="row" id="times"></div>
+<h2>Зал</h2><div class="row" id="halls"></div><h2>Места</h2><div class="screen">экран</div><div class="hall"><div class="seats" id="seats"></div></div>
+<p class="mute" id="prices"></p>
+</section>
+<aside><h2>Выбрано</h2><p id="summary"></p><p class="total" id="total"></p><button id="buyNow">Купить сейчас</button><button id="buy">Добавить в корзину</button><p id="msg" role="status"></p><p class="mute">Нажмите на место ещё раз, чтобы отменить выбор.</p></aside>
+</div></div>
+<div data-page="cart"><h2>Корзина</h2><div id="cartList"></div><p class="total" id="cartTotal"></p><div class="row" id="cartActions"><a class="cta" href="#pay">Оформить заказ</a><button id="clear">Очистить корзину</button></div><p><a href="#films-page">Выбрать ещё билеты</a></p></div>
+<div data-page="pay"><h2>Оплата (демонстрация)</h2><p class="mute">Данные карты не нужны и не запрашиваются.</p><div id="payList"></div><p class="total" id="payTotal"></p><label for="payName">Имя на билете</label><input id="payName" maxlength="30" placeholder="Например, Анна">
+<label for="method">Способ оплаты</label><select id="method"><option>Тестовая карта</option><option>Тестовый СБП</option><option>В кассе кинотеатра</option></select>
+<p style="margin-top:12px"><button id="payBtn">Подтвердить учебный заказ</button></p><p id="payMsg" role="status"></p></div>
+<div data-page="account"><h2>Личный кабинет</h2><label for="name">Ваше имя</label><input id="name" maxlength="30" placeholder="Например, Анна"><h2>Мои билеты</h2><div id="orders" class="row"></div></div>
+<p class="mute note">Учебное приложение: кинотеатр, сеансы и цены вымышленные, деньги не списываются.</p>
+</main>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
